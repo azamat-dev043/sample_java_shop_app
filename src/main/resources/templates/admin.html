@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><h1>Admin</h1><a href="/">View shop</a></header>
+<p class="message" th:if="${message}" th:text="${message}"></p>
+
+<h2>Add a product</h2>
+<form method="post" th:action="@{/admin/add}">
+    <input name="name" placeholder="Name" maxlength="100" required>
+    <input name="price" type="number" step="0.01" min="0" placeholder="Price" required>
+    <input name="stock" type="number" min="0" placeholder="Stock" required>
+    <button>Add product</button>
+</form>
+
+<h2>Your products</h2>
+<form th:each="p : ${products}" method="post" th:action="@{/admin/update}">
+    <input type="hidden" name="id" th:value="${p.id}">
+    <input name="name" th:value="${p.name}" maxlength="100" aria-label="Name" required>
+    <input name="price" type="number" step="0.01" min="0" th:value="${p.price}" aria-label="Price" required>
+    <input name="stock" type="number" min="0" th:value="${p.stock}" aria-label="Stock" required>
+    <button>Save</button>
+    <button th:formaction="@{/admin/delete}">Delete</button>
+</form>
+
+<form method="post" th:action="@{/logout}"><button>Log out</button></form>
+</body>
+</html>

@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap');
+:root { color-scheme: light dark; --bg:#f3f5fb; --card:#fff; --ink:#161a33; --blue:#2b44d9; --sun:#ffd23f; --line:#d9deef; }
+@media (prefers-color-scheme: dark) { :root { --bg:#111428; --card:#1b1f3a; --ink:#eef0ff; --line:#313761; } }
+* { box-sizing: border-box; }
+body { font-family: 'Bricolage Grotesque', system-ui, sans-serif; background: var(--bg); color: var(--ink); max-width: 62rem; margin: 0 auto; padding: 0 1rem 3rem; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; background: var(--blue); color: #fff; padding: 2rem; border-radius: 0 0 1.5rem 1.5rem; }
+h1 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 800; margin: 0; }
+header a { background: var(--sun); color: #161a33; padding: .6rem 1.2rem; border-radius: 99px; text-decoration: none; font-weight: 600; }
+ul { list-style: none; padding: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.25rem; }
+.grid li { display: flex; flex-direction: column; gap: .5rem; background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1rem; }
+.picture { aspect-ratio: 4/3; display: grid; place-items: center; border-radius: .6rem; background: var(--sun); color: #161a33; font-size: 4rem; font-weight: 800; }
+.grid li:nth-child(even) .picture { background: #b9c4ff; }
+.price { font-size: 1.5rem; font-weight: 800; }
+.grid form { margin-top: auto; }
+.grid button { width: 100%; }
+button { font-family: inherit; font-size: 1rem; font-weight: 600; background: var(--blue); color: #fff; border: 0; border-radius: 99px; padding: .65rem 1.2rem; cursor: pointer; }
+button:hover { filter: brightness(1.15); }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.lines li { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: .8rem; padding: 1rem; margin-bottom: .6rem; }
+.lines strong { flex: 1; }
+.checkout { display: grid; gap: .7rem; max-width: 26rem; }
+input { font: inherit; padding: .7rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--card); color: var(--ink); }
+.message { background: var(--sun); color: #161a33; padding: .8rem 1rem; border-radius: .6rem; }
+form { margin-bottom: .6rem; }

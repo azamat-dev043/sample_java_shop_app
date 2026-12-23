@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My Shop</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><h1>My Shop</h1><a href="/cart">View cart</a></header>
+<p class="message" th:if="${message}" th:text="${message}"></p>
+<ul class="grid">
+  <li th:each="p : ${products}">
+    <div class="picture" aria-hidden="true" th:text="${p.name.substring(0,1)}"></div>
+    <strong th:text="${p.name}"></strong>
+    <span class="price" th:text="'$' + ${p.price}"></span>
+    <small th:text="${p.stock == 0} ? 'Sold out' : ${p.stock} + ' in stock'"></small>
+    <form method="post" th:action="@{/cart/add}">
+      <input type="hidden" name="id" th:value="${p.id}">
+      <button th:disabled="${p.stock == 0}">Add to cart</button>
+    </form>
+  </li>
+</ul>
+</body>
+</html>
