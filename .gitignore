@@ -3,4 +3,4 @@ target/
 .idea/
 *.iml
 .env
-.DS_store
+.DS_Store
